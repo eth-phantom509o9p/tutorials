@@ -5,7 +5,7 @@ import fs from "fs";
 import { getHttpEndpoint } from "@orbs-network/ton-access";
 import { mnemonicToWalletKey } from "ton-crypto";
 import { TonClient, Cell, WalletContractV4 } from "ton";
-import Counter from "./counter.step7";
+import Counter from "./counter.step7"; // this is the interface class from step 7
 
 async function deploy() {
   // initialize ton rpc client on testnet
@@ -19,7 +19,7 @@ async function deploy() {
   const counter = Counter.createForDeploy(counterCode, initialCounterValue);
   
   // exit if contract is already deployed
-  //console.log("contract address:", counter.address.toString());
+  console.log("contract address:", counter.address.toString());
   if (await client.isContractDeployed(counter.address)) {
     return console.log("already deployed");
   }
